@@ -12,28 +12,26 @@
 </head>
 
 <body>
+
+<!-- 🔐 PROTECTION ACCÈS -->
 <script>
   const ACCESS_CODE = "NF-26";
 
   const input = prompt("NurseFlow (test privé)\nEntrez le code d’accès :");
 
   if (input !== ACCESS_CODE) {
-    document.documentElement.innerHTML = `
-      <head>
-        <title>Accès refusé</title>
-        <meta name="viewport" content="width=device-width, initial-scale=1">
-      </head>
-      <body style="font-family:system-ui;background:#f1f6ff;color:#0f172a;display:flex;align-items:center;justify-content:center;min-height:100vh;margin:0;padding:20px;">
-        <div style="max-width:420px;background:white;border-radius:18px;padding:20px;text-align:center;box-shadow:0 10px 28px rgba(15,23,42,.12);">
+    document.body.innerHTML = `
+      <div style="position:fixed;inset:0;background:#f1f6ff;z-index:999999;display:flex;align-items:center;justify-content:center;padding:20px;font-family:system-ui;">
+        <div style="max-width:420px;background:white;border-radius:18px;padding:22px;text-align:center;box-shadow:0 10px 28px rgba(15,23,42,.12);">
           <h2>Accès privé</h2>
           <p style="color:#64748b;line-height:1.4;">
             Cette version de NurseFlow est en test privé.
           </p>
           <p style="font-weight:800;">Code incorrect.</p>
         </div>
-      </body>
+      </div>
     `;
-    throw new Error("Accès refusé");
+    window.stop();
   }
 </script>
 
@@ -49,6 +47,7 @@
 
 <main class="container">
 
+  <!-- ACCUEIL -->
   <section id="viewHome" class="card">
     <div class="heroHome">
       <div class="heroLeft">
@@ -96,12 +95,14 @@
     </div>
   </section>
 
+  <!-- RECHERCHE -->
   <section id="viewSearch" class="card hidden">
     <input id="search" class="input" type="search" placeholder="Rechercher une fiche… (ex : PICC, pansement, CSS 9553)">
     <div id="status" class="status"></div>
     <div id="list" class="list"></div>
   </section>
 
+  <!-- DETAIL -->
   <section id="detail" class="card hidden">
     <div class="detailTop">
       <button id="backBtn" class="btn ghost">← Retour</button>
