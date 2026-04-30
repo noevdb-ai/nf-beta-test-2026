@@ -11,11 +11,43 @@
   <link rel="stylesheet" href="styles.css">
 <meta name="robots" content="noindex, nofollow">
 </head>
+  <script>
+  const ACCESS_CODE = "NF-26"; // 🔑 change ici ton code
+
+  const KEY = "nf_access_ok";
+  const UNTIL_KEY = "nf_access_until";
+
+  const now = Date.now();
+  const until = Number(localStorage.getItem(UNTIL_KEY) || "0");
+  const ok = localStorage.getItem(KEY) === "1" && now < until;
+
+  function deny() {
+    document.body.innerHTML = `
+      <div style="max-width:520px;margin:12vh auto;padding:18px;font-family:system-ui;text-align:center">
+        <h2>Accès privé</h2>
+        <p style="color:#64748b;line-height:1.4">
+          Cette version de NurseFlow est en test privé.
+        </p>
+        <p style="margin-top:12px;color:#64748b">Code incorrect.</p>
+      </div>
+    `;
+  }
+
+  if (!ok) {
+    const input = prompt("NurseFlow (test privé)\nEntrez le code d’accès :");
+    if (input === ACCESS_CODE) {
+      localStorage.setItem(KEY, "1");
+      localStorage.setItem(UNTIL_KEY, String(now + 7*24*60*60*1000));
+    } else {
+      deny();
+    }
+  }
+</script>
 <body>
 <script>
   // --- Accès privé NurseFlow ---
   // Change ce code (évite un truc trop simple)
-  const ACCESS_CODE = "NF-2026";
+  const ACCESS_CODE = "NF-26";
 
   // Mémorise l'accès pendant 7 jours
   const KEY = "nf_access_ok";
